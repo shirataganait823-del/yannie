@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Update Challenge</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+
+body{
+background:linear-gradient(135deg,#0d47a1,#1976d2,#42a5f5);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+background:white;
+width:900px;
+max-width:100%;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+h1{
+text-align:center;
+color:#1565c0;
+margin-bottom:20px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+font-weight:bold;
+font-size:18px;
+}
+
+.progress{
+height:18px;
+background:#ddd;
+border-radius:30px;
+overflow:hidden;
+margin-bottom:25px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#1565c0;
+transition:.4s;
+}
+
+.question{
+font-size:24px;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.option{
+display:block;
+width:100%;
+margin:10px 0;
+padding:15px;
+font-size:17px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#e3f2fd;
+transition:.3s;
+}
+
+.option:hover{
+background:#90caf9;
+}
+
+#message{
+text-align:center;
+margin-top:25px;
+font-size:28px;
+font-weight:bold;
+color:#1565c0;
+}
+
+button.restart{
+margin:auto;
+display:none;
+margin-top:25px;
+padding:15px 35px;
+background:#1565c0;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>💻 Software Update Challenge</h1>
+
+<div class="top">
+<div>⭐ Score: <span id="score">0</span></div>
+<div>❤️ Lives: <span id="lives">3</span></div>
+<div>⏱ Time: <span id="time">60</span>s</div>
+</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+<div id="message"></div>
+
+<button class="restart" onclick="location.reload()">Play Again</button>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+q:"Why should operating systems be updated?",
+a:[
+"Improve security",
+"Delete files",
+"Damage hardware",
+"Slow computers"
+],
+c:0
+},
+
+{
+q:"Software updates protect computers from ______.",
+a:[
+"Cyber threats",
+"Electricity",
+"Printers",
+"Paper"
+],
+c:0
+},
+
+{
+q:"Updates improve software ______.",
+a:[
+"Performance",
+"Color",
+"Keyboard",
+"Speakers"
+],
+c:0
+},
+
+{
+q:"Updates help maintain compatibility between ______.",
+a:[
+"Hardware and software",
+"Table and chair",
+"Mouse and keyboard",
+"Monitor and desk"
+],
+c:0
+},
+
+{
+q:"Updates fix software ______.",
+a:[
+"Bugs and errors",
+"Games",
+"Folders",
+"Pictures"
+],
+c:0
+},
+
+{
+q:"Software developers release updates to add ______.",
+a:[
+"New features",
+"Viruses",
+"Spam",
+"Advertisements"
+],
+c:0
+},
+
+{
+q:"Keeping software updated reduces ______.",
+a:[
+"System downtime",
+"Internet",
+"Electric bills",
+"Typing"
+],
+c:0
+},
+
+{
+q:"Updated software improves ______.",
+a:[
+"User productivity",
+"Computer weight",
+"Room temperature",
+"Desk space"
+],
+c:0
+}
+
+];
+
+let current=0;
+let score=0;
+let lives=3;
+let timer=60;
+
+const question=document.getElementById("question");
+const answers=document.getElementById("answers");
+
+function loadQuestion(){
+
+if(current>=quiz.length){
+finish();
+return;
+}
+
+question.innerHTML=(current+1)+". "+quiz[current].q;
+
+answers.innerHTML="";
+
+quiz[current].a.forEach((text,index)=>{
+
+let btn=document.createElement("button");
+
+btn.className="option";
+
+btn.innerHTML=text;
+
+btn.onclick=()=>check(index);
+
+answers.appendChild(btn);
+
+});
+
+document.getElementById("bar").style.width=((current/quiz.length)*100)+"%";
+
+}
+
+function check(choice){
+
+if(choice==quiz[current].c){
+
+score++;
+
+document.getElementById("score").innerHTML=score;
+
+}else{
+
+lives--;
+
+document.getElementById("lives").innerHTML=lives;
+
+if(lives==0){
+gameOver();
+return;
+}
+
+}
+
+current++;
+
+loadQuestion();
+
+}
+
+function finish(){
+
+document.getElementById("bar").style.width="100%";
+
+question.innerHTML="🎉 Congratulations!";
+
+answers.innerHTML="";
+
+document.getElementById("message").innerHTML=
+"You scored "+score+" out of "+quiz.length;
+
+document.querySelector(".restart").style.display="block";
+
+clearInterval(clock);
+
+}
+
+function gameOver(){
+
+question.innerHTML="❌ Game Over";
+
+answers.innerHTML="";
+
+document.getElementById("message").innerHTML=
+"Your final score is "+score;
+
+document.querySelector(".restart").style.display="block";
+
+clearInterval(clock);
+
+}
+
+const clock=setInterval(function(){
+
+timer--;
+
+document.getElementById("time").innerHTML=timer;
+
+if(timer<=0){
+
+gameOver();
+
+}
+
+},1000);
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
